@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Smart Task Manager</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- TOP NAVIGATION -->
+
+        <header class="top-navbar">
+
+            <div class="logo">
+                Task<span>Flow.</span>
+            </div>
+
+            <nav class="nav-links">
+                <button class="active" data-target="dashboard">Dashboard</button>
+                <button data-target="myTasks">My Tasks</button>
+                <button data-target="categories">Categories</button>
+                <button data-target="profile">Profile</button>
+            </nav>
+
+            <div class="nav-profile">
+                <div class="profile-avatar">W</div>
+                <span>My Workspace</span>
+            </div>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- DASHBOARD -->
+
+            <section class="welcome-section" id="dashboard">
+
+                <div>
+                    <span class="section-label">YOUR PERSONAL WORKSPACE</span>
+
+                    <h1>Good to see you again!</h1>
+
+                    <p>Organize your day, focus on priorities and get things done.</p>
+                </div>
+
+                <div class="date-box">
+                    <span class="date-icon">◷</span>
+                    <span id="todayDate">Today</span>
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats-container">
+
+                <div class="stat-card total-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Total Tasks</span>
+                        <span class="stat-icon">▤</span>
+                    </div>
+
+                    <h2 id="totalTasks">0</h2>
+
+                    <p>All your tasks in one place</p>
+
+                </div>
+
+
+                <div class="stat-card active-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">In Progress</span>
+                        <span class="stat-icon">◷</span>
+                    </div>
+
+                    <h2 id="activeTasks">0</h2>
+
+                    <p>Tasks waiting to be completed</p>
+
+                </div>
+
+
+                <div class="stat-card completed-card">
+
+                    <div class="stat-top">
+                        <span class="stat-label">Completed</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+
+                    <h2 id="completedTasks">0</h2>
+
+                    <p>Tasks successfully completed</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- TASK CREATION -->
+
+            <section class="create-task-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">STAY PRODUCTIVE</span>
+                        <h2>Create a New Task</h2>
+                        <p>Add something important to your to-do list.</p>
+                    </div>
+
+                    <div class="heading-decoration">✦</div>
+
+                </div>
+
+
+                <form id="taskForm">
+
+                    <div class="form-group task-name-group">
+
+                        <label for="taskInput">Task Name</label>
+
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="What needs to be done?"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="categoryInput">Category</label>
+
+                        <select id="categoryInput">
+
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Study">Study</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="dueDateInput">Due Date</label>
+
+                        <input
+                            type="date"
+                            id="dueDateInput"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button type="submit" class="add-task-btn">
+                        <span>+</span> Add Task
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- MY TASKS -->
+
+            <section class="tasks-section" id="myTasks">
+
+                <div class="tasks-heading">
+
+                    <div>
+                        <span class="section-label">YOUR ORGANIZATION</span>
+                        <h2>My Tasks</h2>
+                    </div>
+
+                    <span class="task-count">
+                        Your daily workflow
+                    </span>
+
+                </div>
+
+
+                <!-- CATEGORY NAVIGATION -->
+
+                <div class="category-navigation" id="categories">
+
+                    <button class="category-btn active" data-category="All">
+                        All Categories
+                    </button>
+
+                    <button class="category-btn" data-category="Work">
+                        Work
+                    </button>
+
+                    <button class="category-btn" data-category="Personal">
+                        Personal
+                    </button>
+
+                    <button class="category-btn" data-category="Study">
+                        Study
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+
+                <div class="task-toolbar">
+
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search your tasks..."
+                        >
+
+                    </div>
+
+
+                    <div class="filter-buttons">
+
+                        <button class="active" data-filter="All">
+                            All
+                        </button>
+
+                        <button data-filter="Active">
+                            Active
+                        </button>
+
+                        <button data-filter="Completed">
+                            Completed
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TASK LIST -->
+
+                <div id="taskList">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">✦</div>
+
+                        <h3>No tasks yet</h3>
+
+                        <p>Your tasks will appear here once you add them.</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE SECTION -->
+
+            <section class="profile-section" id="profile">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">YOUR ACCOUNT</span>
+                        <h2>My Profile</h2>
+                        <p>Your personal workspace information.</p>
+                    </div>
+
+                </div>
+
+                <div class="profile-card">
+
+                    <div class="profile-avatar profile-avatar-large">
+                        W
+                    </div>
+
+                    <div class="profile-details">
+                        <h3>Wajeeha Batool</h3>
+                        <p>TaskFlow Workspace Member</p>
+                        <span>Personal Productivity Dashboard</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="app-footer">
+
+                <p>TaskFlow. <span>Make every day productive.</span></p>
+
+                <p>Designed for better focus.</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="JS/script.js"></script>
+
+</body>
+
+</html>
